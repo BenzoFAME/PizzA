@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход</title>
+</head>
+<body>
+<h1>Вход</h1>
+
+<form th:action="@{/login}" method="post">
+    <div>
+        <label>Email:</label>
+        <input type="text" name="username" required />
+    </div>
+    <div>
+        <label>Пароль:</label>
+        <input type="password" name="password" required />
+    </div>
+    <button type="submit">Войти</button>
+</form>
+
+<p>Нет аккаунта? <a th:href="@{/registration}">Зарегистрироваться</a></p>
+<p>Забыли пароль? <a th:href="@{/reset}">Восстановить пароль</a></p>
+
+<!-- Ошибка при логине -->
+<div th:if="${param.error}" style="color:red;">
+    Неверный email или пароль
+</div>
+
+<!-- После выхода -->
+<div th:if="${param.logout}" style="color:green;">
+    Вы вышли из системы
+</div>
+
+<!-- После сброса пароля -->
+<div th:if="${param.resetSuccess}" style="color:green;">
+    Пароль успешно изменён. Войдите с новым паролем.
+</div>
+
+</body>
+</html>
+

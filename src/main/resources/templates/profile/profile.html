@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Профиль</title>
+</head>
+<body>
+
+<h1 th:text="${user.firstName} + ' ' + ${user.lastName}">Имя Фамилия</h1>
+<p th:text="${user.email}">email@example.com</p>
+
+<!-- Фото -->
+<div>
+    <img th:if="${user.avatar != null}"
+         th:src="@{/profile/avatar/{id}(id=${user.id})}"
+         alt="Avatar" width="150"/>
+    <img th:if="${user.avatar == null}"
+         src="https://via.placeholder.com/150"
+         alt="No avatar"/>
+</div>
+
+<!-- Кнопка редактирования только для владельца -->
+<div th:if="${isOwner}">
+    <a th:href="@{/profile/edit}">Редактировать профиль</a>
+</div>
+
+<h2>Товары пользователя</h2>
+<ul>
+    <li th:each="product : ${products}">
+        <a th:href="@{/products/{id}(id=${product.id})}" th:text="${product.name}"></a>
+        — <span th:text="${product.price}"></span> руб.
+    </li>
+</ul>
+
+<a th:href="@{/}">На главную</a>
+</body>
+</html>

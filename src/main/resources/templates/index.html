@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Pizza Shop</title>
+</head>
+<body>
+
+<!-- Навигация: Вход / Выход / Регистрация / Админ -->
+<div>
+    <span th:if="${#authorization.expression('isAnonymous()')}">
+        <a th:href="@{/login}">Вход</a> |
+        <a th:href="@{/registration}">Регистрация</a>
+    </span>
+
+    <span th:if="${#authorization.expression('isAuthenticated()')}">
+        Привет, <span th:text="${#authentication.name}">User</span> |
+        <!-- 🔹 Ссылка на профиль -->|
+        <a th:href="@{/logout}">Выход</a>
+
+        <!-- Ссылка на админ-панель пользователей -->
+        <span th:if="${#authorization.expression('hasRole(''ADMIN'')')}">
+            | <a th:href="@{/admin/users}">Админ-панель пользователей</a>
+        </span>
+            <a th:if="${#authorization.expression('isAuthenticated()')}"
+               th:href="@{/profile}">Мой профиль</a> |
+    </span>
+</div>
+
+<hr>
+
+<h1>Каталоги</h1>
+<ul>
+    <li th:each="catalog : ${catalogs}">
+        <a th:href="@{/(catalogId=${catalog.id})}" th:text="${catalog.name}"></a>
+        <!-- Только ADMIN может удалить каталог -->
+        <a th:if="${#authorization.expression('hasRole(''ADMIN'')')}"
+           th:href="@{/catalog/delete/{id}(id=${catalog.id})}" style="color:red;">Удалить</a>
+    </li>
+</ul>
+
+<!-- Добавление каталога только ADMIN -->
+<div th:if="${#authorization.expression('hasRole(''ADMIN'')')}">
+    <h2>Добавить каталог</h2>
+    <form th:action="@{/catalog/add}" th:object="${newCatalog}" method="post">
+        <input type="text" th:field="*{name}" placeholder="Название каталога" required />
+        <button type="submit">Добавить</button>
+    </form>
+</div>
+
+<hr>
+
+<h1>Продукты</h1>
+<ul>
+    <li th:each="product : ${products}">
+        <img th:if="${product.previewImageId != null}"
+             th:src="@{/images/{id}(id=${product.previewImageId})}"
+             alt="Product Image" width="100"/>
+        <span th:text="${product.name} + ' (' + product.catalog.name + ')'"></span> -
+        <span th:text="${product.description}"></span> -
+        <span th:text="${product.price}"></span> руб.
+
+        <!-- 🔹 Ссылка на карточку товара -->
+        <a th:href="@{/products/{id}(id=${product.id})}" style="color:blue;">Подробнее</a>
+
+        <!-- Редактирование и удаление продукта только ADMIN -->
+        <a th:if="${#authorization.expression('hasRole(''ADMIN'')')}"
+           th:href="@{/products/edit/{id}(id=${product.id})}">Редактировать</a>
+        <a th:if="${#authorization.expression('hasRole(''ADMIN'')')}"
+           th:href="@{/products/delete/{id}(id=${product.id})}" style="color:red;">Удалить</a>
+
+        <!-- В корзину для всех авторизованных -->
+        <a th:if="${#authorization.expression('hasAnyRole(''USER'',''ADMIN'')')}"
+           th:href="@{/cart/add/{productId}(productId=${product.id})}" style="color:green;">В корзину</a>
+    </li>
+</ul>
+
+<!-- Добавление продукта только ADMIN -->
+<div th:if="${#authorization.expression('hasRole(''ADMIN'')')}">
+    <h2>Добавить продукт</h2>
+    <form th:action="@{/products/add}" th:object="${newProduct}" method="post" enctype="multipart/form-data">
+        <div>
+            <label>Название:</label>
+            <input type="text" th:field="*{name}" required />
+        </div>
+        <div>
+            <label>Описание:</label>
+            <input type="text" th:field="*{description}" required />
+        </div>
+        <div>
+            <label>Цена:</label>
+            <input type="number" th:field="*{price}" step="0.01" required />
+        </div>
+        <div>
+            <label>Каталог:</label>
+            <select name="catalogId" required>
+                <option th:each="catalog : ${catalogs}" th:value="${catalog.id}" th:text="${catalog.name}"></option>
+            </select>
+        </div>
+        <div>
+            <label>Фото 1:</label>
+            <input type="file" name="file1" accept="image/*" />
+        </div>
+        <div>
+            <label>Фото 2:</label>
+            <input type="file" name="file2" accept="image/*" />
+        </div>
+        <div>
+            <label>Фото 3:</label>
+            <input type="file" name="file3" accept="image/*" />
+        </div>
+        <button type="submit">Добавить продукт</button>
+    </form>
+</div>
+
+<hr>
+
+<!-- Корзина для всех авторизованных -->
+<a th:if="${#authorization.expression('hasAnyRole(''USER'',''ADMIN'')')}" th:href="@{/cart}">Перейти в корзину</a>
+
+<br>
+
+<!-- Мои заказы -->
+<a th:if="${#authorization.expression('isAuthenticated()')}" th:href="@{/orders}">Мои заказы</a>
+
+<!-- Админка заказов -->
+<a th:if="${#authorization.expression('hasRole(''ADMIN'')')}" th:href="@{/admin/orders}" style="color:red;">Админка заказов</a>
+
+</body>
+</html>
+
+
+
+
+
+

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактирование профиля</title>
+</head>
+<body>
+
+<h1>Редактировать профиль</h1>
+
+<form th:action="@{/profile/edit}" method="post" enctype="multipart/form-data">
+    <label>Имя:
+        <input type="text" name="firstName" th:value="${user.firstName}" required/>
+    </label><br/>
+
+    <label>Фамилия:
+        <input type="text" name="lastName" th:value="${user.lastName}" required/>
+    </label><br/>
+
+    <label>Аватар:
+        <input type="file" name="avatar"/>
+    </label><br/>
+
+    <button type="submit">Сохранить</button>
+</form>
+
+<a th:href="@{/profile}">Назад</a>
+</body>
+</html>

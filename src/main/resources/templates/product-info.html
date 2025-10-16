@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${product.name}">Товар</title>
+</head>
+<body>
+
+<h1 th:text="${product.name}">Название товара</h1>
+
+<!-- Фото -->
+<div>
+    <img th:if="${product.previewImageId != null}"
+         th:src="@{/images/{id}(id=${product.previewImageId})}"
+         alt="Product Image" width="300"/>
+    <img th:if="${product.previewImageId == null}"
+         src="https://via.placeholder.com/300"
+         alt="No image"/>
+</div>
+
+<!-- Информация -->
+<p><strong>Описание:</strong> <span th:text="${product.description}"></span></p>
+<p><strong>Цена:</strong> <span th:text="${product.price}"></span> руб.</p>
+<p><strong>Категория:</strong> <span th:text="${product.catalog.name}"></span></p>
+<p><strong>Продавец:</strong>
+    <a th:href="@{/profile/{id}(id=${product.user.id})}"
+       th:text="${product.user.email}"></a>
+</p>
+
+
+<!-- Действия -->
+<div>
+    <a th:if="${#authorization.expression('hasAnyRole(''USER'',''ADMIN'')')}"
+       th:href="@{/cart/add/{productId}(productId=${product.id})}" style="color:green;">Добавить в корзину</a>
+</div>
+
+<!-- Для админа -->
+<div th:if="${#authorization.expression('hasRole(''ADMIN'')')}">
+    <a th:href="@{/products/edit/{id}(id=${product.id})}">Редактировать</a> |
+    <a th:href="@{/products/delete/{id}(id=${product.id})}" style="color:red;">Удалить</a>
+</div>
+
+<!-- Назад -->
+<p><a href="/">Назад к каталогу</a></p>
+
+</body>
+</html>

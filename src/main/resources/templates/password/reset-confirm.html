@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Новый пароль</title>
+</head>
+<body>
+<h2>Введите новый пароль</h2>
+
+<form th:action="@{/reset/confirm}" method="post">
+    <input type="hidden" name="id" th:value="${userId}"/>
+
+    <label for="password">Новый пароль:</label>
+    <input type="password" id="password" name="password" required>
+
+    <label for="confirmPassword">Повторите пароль:</label>
+    <input type="password" id="confirmPassword" name="confirmPassword" required>
+
+    <button type="submit">Сохранить</button>
+</form>
+
+<p th:if="${error}" th:text="${error}" style="color: red;"></p>
+
+</body>
+</html>

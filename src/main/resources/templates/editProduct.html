@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактировать продукт</title>
+</head>
+<body>
+<h1>Редактировать продукт</h1>
+
+<form th:action="@{/products/edit/{id}(id=${product.id})}" th:object="${product}" method="post" enctype="multipart/form-data">
+    <input type="hidden" th:field="*{id}" />
+
+    <div>
+        <label>Название:</label>
+        <input type="text" th:field="*{name}" required />
+    </div>
+    <div>
+        <label>Описание:</label>
+        <input type="text" th:field="*{description}" required />
+    </div>
+    <div>
+        <label>Цена:</label>
+        <input type="number" th:field="*{price}" step="0.01" required />
+    </div>
+    <div>
+        <label>Каталог:</label>
+        <select name="catalogId" required>
+            <option th:each="catalog : ${catalogs}" th:value="${catalog.id}"
+                    th:text="${catalog.name}"
+                    th:selected="${catalog.id == product.catalog.id}">
+            </option>
+        </select>
+    </div>
+
+    <hr>
+
+    <h3>Фотографии продукта</h3>
+    <div th:each="image, iterStat : ${product.images}">
+        <img th:src="@{/images/{id}(id=${image.id})}" alt="preview" style="width:100px;height:100px;" />
+        <label>
+            Заменить:
+            <input type="file" th:name="'file' + ${iterStat.index}" />
+        </label>
+        <label>
+            <input type="checkbox" th:name="'delete' + ${iterStat.index}" /> Удалить
+        </label>
+    </div>
+
+    <hr>
+    <h4>Добавить новые фотографии</h4>
+    <input type="file" name="newFile0" />
+    <input type="file" name="newFile1" />
+    <input type="file" name="newFile2" />
+
+    <br><br>
+    <button type="submit">Сохранить</button>
+</form>
+
+<a th:href="@{/}">Вернуться на главную</a>
+</body>
+</html>
+

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Мои заказы</title>
+</head>
+<body>
+<h1>Мои заказы</h1>
+
+<p th:if="${#lists.isEmpty(orders)}">У вас пока нет заказов</p>
+
+<div th:each="order : ${orders}">
+    <h3>Заказ № <span th:text="${order.id}"></span></h3>
+    <p>Дата: <span th:text="${order.orderDate}"></span></p>
+    <p>Статус: <span th:text="${order.orderStatus}"></span></p>
+    <p>Сумма: <span th:text="${order.totalPrice}"></span> руб.</p>
+
+    <ul>
+        <li th:each="item : ${order.orderItems}">
+            <span th:text="${item.product.name}"></span> x
+            <span th:text="${item.quantity}"></span> =
+            <span th:text="${item.price * item.quantity}"></span> руб.
+        </li>
+    </ul>
+    <hr>
+</div>
+
+<a th:href="@{/}">Вернуться в магазин</a>
+</body>
+</html>

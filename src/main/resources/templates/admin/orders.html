@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Управление заказами</title>
+</head>
+<body>
+<h1>Все заказы</h1>
+
+<p>Общая выручка: <span th:text="${totalRevenue}"></span> руб.</p>
+<p>Доставлено заказов: <span th:text="${deliveredCount}"></span></p>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Пользователь</th>
+        <th>Сумма</th>
+        <th>Статус</th>
+        <th>Изменить статус</th>
+    </tr>
+    <tr th:each="order : ${orders}">
+        <td th:text="${order.id}"></td>
+        <td th:text="${order.user.email}"></td>
+        <td th:text="${order.totalPrice}"></td>
+        <td th:text="${order.orderStatus}"></td>
+        <td>
+            <form th:action="@{/admin/orders/update/{id}(id=${order.id})}" method="post">
+                <select name="orderStatus">
+                    <option th:each="status : ${T(com.example.pizzaproduct.enums.OrderStatus).values()}"
+                            th:value="${status}"
+                            th:text="${status}">
+                    </option>
+                </select>
+                <button type="submit">Изменить</button>
+            </form>
+        </td>
+    </tr>
+</table>
+
+<a th:href="@{/}">Вернуться на главную</a>
+</body>
+</html>
+

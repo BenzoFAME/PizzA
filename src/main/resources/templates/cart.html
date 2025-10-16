@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Корзина</title>
+</head>
+<body>
+<h1>Ваша корзина</h1>
+
+<table border="1">
+    <tr>
+        <th>Название</th>
+        <th>Цена</th>
+        <th>Количество</th><!-- 🔹 добавили -->
+    </tr>
+    <tr th:each="item : ${cart}">
+        <td th:text="${item.product.name}"></td>
+        <td th:text="${item.product.price}"></td>
+        <td th:text="${item.quantity}"></td>
+        <td>
+            <a th:href="@{/cart/remove/{cartItemId}(cartItemId=${item.id})}">Удалить</a>
+            <a th:href="@{/cart/reduce/{id}(id=${item.product.id})}">-</a>
+        </td>
+    </tr>
+</table>
+
+<p>Итого: <span th:text="${total}"></span> руб.</p>
+<a th:href="@{/cart/checkout}" style="color:green;">Оплатить</a> |
+<a th:href="@{/cart/clear}">Очистить корзину</a> |
+<a th:href="@{/}">Вернуться в каталог</a>
+
+</body>
+</html>
